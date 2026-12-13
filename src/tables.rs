@@ -8,7 +8,7 @@
 //!
 //! Currently this module carries Table 3-B.1 ("Layer I, II scalefactors").
 //! The remaining Layer II tables (3-B.2a..d "Possible quantization per
-//! subband", 3-B.3 "Coefficients D[i] of the synthesis window", 3-B.4
+//! subband", 3-B.3 "Coefficients `D[i]` of the synthesis window", 3-B.4
 //! "Layer II classes of quantization") are staged in the same documents
 //! and will be added in subsequent rounds alongside the corresponding
 //! decode steps.

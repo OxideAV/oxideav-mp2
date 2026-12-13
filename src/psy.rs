@@ -1085,7 +1085,7 @@ pub fn masker_in_target_window(z_j_bark: f64, z_i_bark: f64) -> bool {
 /// Pre-filtering is purely an optimisation — the unfiltered
 /// [`global_masking_threshold_db`] sum already drops out-of-window
 /// maskers via [`masking_function_vf`] returning `None`. The
-/// invariant tested by [`tests::pre_filter_preserves_global_masking_threshold_db`]
+/// invariant tested by `tests::pre_filter_preserves_global_masking_threshold_db`
 /// holds: feeding the filtered list to `global_masking_threshold_db`
 /// produces the same `LTg(i)` (to within `f64::EPSILON`) as feeding
 /// the full list.
@@ -1851,7 +1851,7 @@ pub fn absolute_threshold_offset_db(bitrate_per_channel_kbps: f64) -> f64 {
 ///
 /// The spec (PDF page 119) defines `LTq(k)` as "the absolute threshold
 /// (or threshold in quiet) at the frequency of index `k`", tabulated
-/// in Tables D.1d / D.1e / D.1f for Layer II. Each [`LtqEntry`] of the
+/// in Tables D.1d / D.1e / D.1f for Layer II. Each `LtqEntry` of the
 /// table covers a contiguous FFT-line range whose top line is
 /// `top_line_index`; the lower bound is the previous entry's
 /// `top_line_index + 1` (the first entry starts at line 1). This
@@ -1947,7 +1947,7 @@ pub fn list_non_tonal_candidates_layer2(
 /// > maskers which are considered for the calculation of the global
 /// > masking threshold. … Tonal `X_tm(k)` or non-tonal `X_nm(k)`
 /// > components are considered for the calculation of the masking
-/// > threshold only if: `X_tm(k) >= LTq(k)` [or `X_nm(k) >= LTq(k)`].
+/// > threshold only if: `X_tm(k) >= LTq(k)` \[or `X_nm(k) >= LTq(k)`\].
 /// > In this expression, `LTq(k)` is the absolute threshold (or
 /// > threshold in quiet) at the frequency of index `k`. These values
 /// > are given in tables D.1d, D.1e, D.1f for Layer II.
@@ -2304,7 +2304,7 @@ fn model2_plus_one_lsb_reference_energy() -> f64 {
 ///
 /// The §D.2.4 step (l) absolute-threshold dB values are converted to the
 /// FFT energy domain against the +1-lsb-sine reference
-/// ([`model2_plus_one_lsb_reference_energy`]) per the spec's conversion
+/// (`model2_plus_one_lsb_reference_energy`) per the spec's conversion
 /// note. A subband whose step-(n) ratio is undefined (a silent partition
 /// with no positive threshold) falls back to `0,0 dB` SMR — the same
 /// "no perceptual headroom" degenerate the Model-1 driver uses — so the
@@ -2413,7 +2413,7 @@ const MODEL2_LAYER2_CARRY: usize = LAYER2_FFT_LEN - IBLEN_LAYER2;
 /// §D.2.1 Layer II *twice-per-frame* Model-2 streaming state.
 ///
 /// Bundles the [`Model2PredictorState`] (the rolling two-block `(r, f)`
-/// history) with the [`MODEL2_LAYER2_CARRY`]-sample tail carried between
+/// history) with the `MODEL2_LAYER2_CARRY`-sample tail carried between
 /// the two threshold-generator calls of one Layer II frame and across
 /// frames, so [`compute_smr_model2_layer2_frame`] can reconstruct each
 /// call's 1024-sample analysis window from `IBLEN_LAYER2` new samples
@@ -2459,7 +2459,7 @@ impl Model2Layer2State {
 /// bit allocation." This driver runs the [`compute_smr_model2_frame`]
 /// chain twice over one 1152-sample Layer II frame — once per
 /// [`IBLEN_LAYER2`]-sample half — reconstructing each call's
-/// 1024-sample analysis window from the [`MODEL2_LAYER2_CARRY`]-sample
+/// 1024-sample analysis window from the `MODEL2_LAYER2_CARRY`-sample
 /// carry in `state` plus that half's `IBLEN_LAYER2` new samples, then
 /// returns the **per-subband maximum** of the two SMR tables (the "more
 /// stringent" ratio: a higher SMR means less masking headroom, so the

@@ -1,4 +1,4 @@
-//! Annex B Table 3-B.3 "Coefficients D[i] of the synthesis window"
+//! Annex B Table 3-B.3 "Coefficients `D[i]` of the synthesis window"
 //! (ISO/IEC 11172-3 (1993), full-PDF pages 50-52 — staged as the
 //! renders
 //! `docs/audio/mp3/annex-b-renders/Table-B.3-coefficients-Di-p56..58.png`
@@ -43,7 +43,7 @@
 /// Number of entries in Annex B Table 3-B.3.
 pub const D_LEN: usize = 512;
 
-/// Annex B Table 3-B.3 "Coefficients D[i] of the synthesis window"
+/// Annex B Table 3-B.3 "Coefficients `D[i]` of the synthesis window"
 /// (PDF pages 50-52). Signed values; the windowing step
 /// `W_i = U_i * D_i` consumes them directly.
 ///

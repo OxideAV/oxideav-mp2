@@ -319,7 +319,7 @@ pub type SmrTable = [[f64; NUM_SUBBANDS]; MAX_CHANNELS];
 ///
 /// The returned `AudioData` has its `nb_steps` decided; the
 /// `scfsi` field is left at [`Scfsi::ThreePerGranule`] (the default
-/// value used as a placeholder by [`AudioData::new`]) and the
+/// value used as a placeholder by `AudioData::new`) and the
 /// `scalefactor` field is left at zero. The caller fills both in
 /// using [`crate::compute_scalefactors`] +
 /// [`crate::select_scfsi`] before driving

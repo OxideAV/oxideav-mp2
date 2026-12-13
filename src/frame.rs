@@ -114,7 +114,7 @@ pub enum FrameError {
     /// An `nb_steps` value parsed from the bit-allocation table did not
     /// map to one of the 17 Table 3-B.4 classes of quantization. This
     /// is an internal-consistency failure — every B.2 cell maps to a
-    /// known B.4 class (see [`crate::bitalloc::B2_ROWS_RESOLVE`] unit
+    /// known B.4 class (see `crate::bitalloc::B2_ROWS_RESOLVE` unit
     /// test). It exists only as a defence-in-depth against a future
     /// table-edit slip.
     UnknownQuantClass { ch: usize, sb: usize, nb_steps: u32 },

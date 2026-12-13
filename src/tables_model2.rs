@@ -5445,7 +5445,7 @@ fn absthr_from_lsf_d1(d1: &'static [crate::tables_d2::LtqEntry]) -> Vec<AbsThrEn
 }
 
 /// Step-(l) absolute-threshold table for Fs = 16 kHz, derived from
-/// the 13818-3 Table D.1d transcription (see [`absthr_from_lsf_d1`]).
+/// the 13818-3 Table D.1d transcription (see `absthr_from_lsf_d1`).
 #[must_use]
 pub fn lsf_abs_threshold_layer2_16() -> &'static [AbsThrEntry] {
     static T: std::sync::OnceLock<Vec<AbsThrEntry>> = std::sync::OnceLock::new();
@@ -5453,7 +5453,7 @@ pub fn lsf_abs_threshold_layer2_16() -> &'static [AbsThrEntry] {
 }
 
 /// Step-(l) absolute-threshold table for Fs = 22,05 kHz, derived from
-/// the 13818-3 Table D.1e transcription (see [`absthr_from_lsf_d1`]).
+/// the 13818-3 Table D.1e transcription (see `absthr_from_lsf_d1`).
 #[must_use]
 pub fn lsf_abs_threshold_layer2_22k05() -> &'static [AbsThrEntry] {
     static T: std::sync::OnceLock<Vec<AbsThrEntry>> = std::sync::OnceLock::new();
@@ -5461,7 +5461,7 @@ pub fn lsf_abs_threshold_layer2_22k05() -> &'static [AbsThrEntry] {
 }
 
 /// Step-(l) absolute-threshold table for Fs = 24 kHz, derived from
-/// the 13818-3 Table D.1f transcription (see [`absthr_from_lsf_d1`]).
+/// the 13818-3 Table D.1f transcription (see `absthr_from_lsf_d1`).
 #[must_use]
 pub fn lsf_abs_threshold_layer2_24() -> &'static [AbsThrEntry] {
     static T: std::sync::OnceLock<Vec<AbsThrEntry>> = std::sync::OnceLock::new();

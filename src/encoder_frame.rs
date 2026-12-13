@@ -142,7 +142,7 @@ pub enum EncodeError {
         got: usize,
     },
     /// A batch encode entry point ([`encode_all_frames`] /
-    /// [`encode_all_frames_auto`]) was handed a per-channel PCM stream
+    /// `encode_all_frames_auto`) was handed a per-channel PCM stream
     /// whose length is not a whole multiple of
     /// [`PCM_SAMPLES_PER_CHANNEL`]. One Layer II frame consumes exactly
     /// 1152 samples per channel (§2.4.1.6); a partial trailing frame
@@ -651,7 +651,7 @@ pub fn encode_frame_with(
 /// per frame from the windowed FFT spectrum + the §D.1 masking model.
 /// The allocation is psychoacoustically driven at **all six** Layer II
 /// sampling rates — MPEG-1 via the 11172-3 Annex D tables, MPEG-2 LSF
-/// via the 13818-3 Annex D tables (see [`compute_auto_smr_table`]).
+/// via the 13818-3 Annex D tables (see `compute_auto_smr_table`).
 ///
 /// Builds a stateless analysis filterbank for the call; streaming
 /// callers should use [`encode_frame_auto_with`].
@@ -716,7 +716,7 @@ pub fn encode_frame_auto_with_ancillary(
 /// The allocation is psychoacoustically driven at **all six** Layer II
 /// sampling rates — MPEG-1 via the 11172-3 D.3/D.4 tables, MPEG-2 LSF
 /// via the 13818-3 D.3.a/b/c partitions (see
-/// [`compute_auto_smr_table_model2`]).
+/// `compute_auto_smr_table_model2`).
 pub fn encode_frame_auto_model2(
     header: &FrameHeader,
     pcm: &[Vec<f64>],

@@ -88,7 +88,7 @@
 //!   reconstructed PCM samples in the §2.4.3.4.7.1 nominal `[-1, +1]`
 //!   range. The N_ik matrix is precomputed at construction from the
 //!   §2.4.3.3.5 closed form
-//!   `N_ik = cos[(16 + i)(2k + 1) * pi / 64]`; the 512 D[i]
+//!   `N_ik = cos[(16 + i)(2k + 1) * pi / 64]`; the 512 `D[i]`
 //!   synthesis-window coefficients are read verbatim from Annex B
 //!   Table 3-B.3 (PDF pages 50-52) into
 //!   [`tables_synthesis::D`]. Caller-side resets are exposed via
@@ -126,12 +126,12 @@
 //!   → `Y_i = sum_{j = 0..8} Z[i + 64 * j]` →
 //!   `S_i = sum_{k = 0..64} M_ik * Y_k` pipeline. The 32x64 `M_ik`
 //!   matrix is precomputed at construction from the §C.1.3 closed
-//!   form `M_ik = cos[(2i + 1)(k - 16) * pi / 64]`; the 512 C[i]
+//!   form `M_ik = cos[(2i + 1)(k - 16) * pi / 64]`; the 512 `C[i]`
 //!   analysis-window coefficients are read verbatim from Annex C
 //!   Table C.1 (PDF pages 67-69) into [`tables_analysis::C`]. The
 //!   spec-paired filterbank-window identity `D[i] == 32 * C[i]` is
 //!   honoured to within 1 ULP at the 9-decimal-digit grid (cross-
-//!   checked by [`tables_analysis::tests::c_matches_d_over_32_within_rounding`]).
+//!   checked by `tables_analysis::tests::c_matches_d_over_32_within_rounding`).
 //!
 //! * **§2.4.3.3.4 encoder sub-band sample quantizer**
 //!   ([`encoder_samples`] module). [`quantize_sample`] inverts the

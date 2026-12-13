@@ -2,7 +2,7 @@
 //!
 //! Round 182 — registry trait surface. The crate's existing
 //! [`decode_frame`](crate::frame::decode_frame) /
-//! [`decode_frame_with`](crate::frame::decode_frame_with) primitives
+//! [`decode_frame_with`] primitives
 //! already decode one Layer II frame to PCM end-to-end; this module
 //! adapts that path into the framework's packet-in / frame-out
 //! [`oxideav_core::Decoder`] trait so containers (AVI's
@@ -225,7 +225,7 @@ fn mc_lfe_hold_opt(s: Option<&str>) -> Result<bool> {
 ///   programme and multilingual channels are dropped (independent
 ///   programmes with no slot in one speaker layout); use
 ///   [`crate::mc::decode_mc_stream`] to reach them.
-/// * `mc_lfe` — `"drop"` (default) or `"hold"`; see [`mc_lfe_hold_opt`].
+/// * `mc_lfe` — `"drop"` (default) or `"hold"`; see `mc_lfe_hold_opt`.
 ///
 /// # Errors
 ///
@@ -586,7 +586,7 @@ fn probe_mp2(ctx: &ProbeContext) -> Confidence {
 ///
 /// * **WAVE format `0x0050`** (`WAVE_FORMAT_MPEG`) — Win32 `mmreg.h`
 ///   convention; covers Layer I + Layer II (Layer III lives at
-///   `0x0055`). The [`probe_mp2`] disambiguator inspects the §2.4.1.3
+///   `0x0055`). The `probe_mp2` disambiguator inspects the §2.4.1.3
 ///   layer field on the first packet to choose between Layer I and
 ///   Layer II registrations.
 /// * **Matroska `A_MPEG/L2`** — the EBML codec ID dedicated to MPEG-1

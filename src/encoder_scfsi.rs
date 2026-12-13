@@ -95,7 +95,7 @@
 //! `used` triple the encoder claims the decoder will reconstruct equals
 //! what the §2.4.3.3.2 / §2.4.3.3.3 [`Scfsi`] schedule actually
 //! reconstructs from the bits the encoder physically writes. Checked
-//! by [`tests::scfsi_pattern_round_trips_to_used_triple`].
+//! by `tests::scfsi_pattern_round_trips_to_used_triple`.
 
 use crate::audio_data::Scfsi;
 

@@ -29,7 +29,7 @@
 //!            U[i * 64 + j + 32] = V[i * 128 + 96 + j]
 //!    ```
 //!
-//! 4. **Window U.** `W[i] = U[i] * D[i]` with D[i] from
+//! 4. **Window U.** `W[i] = U[i] * D[i]` with `D[i]` from
 //!    [`crate::tables_synthesis::D`].
 //! 5. **Sum W.** `S_j = sum_{i = 0..16} W[j + 32 * i]` for `j = 0..32`.
 //!
@@ -60,7 +60,7 @@ use crate::tables_synthesis::{D, D_LEN};
 pub const NUM_SUBBANDS: usize = 32;
 
 /// V ring-buffer depth per Figure A.2 ("Shifting: for i = 1023 down to
-/// 64 do V[i] = V[i - 64]"). 16 shifts of 64 = 1024 retained samples.
+/// 64 do `V[i]` = `V[i - 64]`"). 16 shifts of 64 = 1024 retained samples.
 pub const V_BUF_LEN: usize = 1024;
 
 /// One polyphase synthesis filterbank instance — a single decoder

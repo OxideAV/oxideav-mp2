@@ -312,9 +312,9 @@ pub fn bitrate_per_channel_kbps(header: &FrameHeader) -> Option<u32> {
     }
 }
 
-/// §2.4.2.3: "Grouping[ch][sb] is true, if in the Bit Allocation table
+/// §2.4.2.3: "`Grouping[ch][sb]` is true, if in the Bit Allocation table
 /// currently in use (see B.2) the value found under the sb (row) and
-/// the allocation[sb] (column) is either 3, 5, or 9."
+/// the `allocation[sb]` (column) is either 3, 5, or 9."
 ///
 /// Equivalently: per Table 3-B.4 the classes of quantization where the
 /// `grouping` column is `yes` are exactly `nb_steps ∈ {3, 5, 9}`.

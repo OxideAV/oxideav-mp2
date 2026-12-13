@@ -1,7 +1,7 @@
 //! `oxideav_core::Encoder` wiring for MPEG-1 Audio Layer II (MP2).
 //!
 //! Round 371 — registry encoder trait surface. The crate's
-//! [`encode_frame_auto_with`](crate::encode_frame_auto_with) primitive
+//! [`encode_frame_auto_with`] primitive
 //! already encodes one Layer II frame from per-channel PCM end-to-end
 //! (§C.1.3 analysis filterbank → §D.1 Model-1 auto-SMR → §C.1.5.2.7 bit
 //! allocation → §2.4.1.6 audio-data + §2.4.3.3.4 sample codewords →
@@ -24,7 +24,7 @@
 //!   II frame as a [`Packet`] whose `data` is exactly
 //!   [`FrameHeader::frame_size_bytes`] bytes (header + optional CRC +
 //!   audio data), the same framing
-//!   [`crate::frame::decode_all_frames`] / [`Mp2CoreDecoder`] consume.
+//!   [`crate::frame::decode_all_frames`] / [`Mp2CoreDecoder`](crate::codec_decoder::Mp2CoreDecoder) consume.
 //! * [`flush`](Encoder::flush) zero-pads any partial trailing frame up
 //!   to the 1152-sample boundary and encodes it, then drains. (A
 //!   partial Layer II frame has no defined encoding; zero-padding is the
@@ -33,7 +33,7 @@
 //!
 //! ## Input format
 //!
-//! Planar S16: the inverse of [`Mp2CoreDecoder`]'s output mapping. Each
+//! Planar S16: the inverse of [`Mp2CoreDecoder`](crate::codec_decoder::Mp2CoreDecoder)'s output mapping. Each
 //! little-endian `i16` is divided by `2^15 = 32768` to land in the
 //! §2.4.3.4.7.1 nominal `[-1.0, +1.0]` float range the analysis
 //! filterbank consumes.
@@ -663,7 +663,7 @@ fn make_mc_encoder(params: &CodecParameters, channels: u16) -> Result<Box<dyn En
 }
 
 /// Frame-to-packet adaptor that wraps the
-/// [`encode_frame_auto_with`](crate::encode_frame_auto_with) primitive
+/// [`encode_frame_auto_with`] primitive
 /// in the framework [`Encoder`] trait.
 ///
 /// State carried across frames:
@@ -673,7 +673,7 @@ fn make_mc_encoder(params: &CodecParameters, channels: u16) -> Result<Box<dyn En
 /// * `pending_pcm` — per-channel f64 accumulator; a Layer II frame is
 ///   emitted every time it reaches [`PCM_SAMPLES_PER_CHANNEL`].
 /// * `pending_packets` — queue of encoded Layer II frames awaiting
-///   [`receive_packet`].
+///   [`receive_packet`](oxideav_core::Encoder::receive_packet).
 /// * `samples_emitted` — running per-channel sample count, used to
 ///   stamp each packet's `pts` (in samples, the encoder's natural time
 ///   base).

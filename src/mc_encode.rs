@@ -521,7 +521,7 @@ impl McEncodeConfig {
 
     /// Number of full-bandwidth presentation channels
     /// (`front + surround [+ 2]`) the encode consumes, in
-    /// [`McConfig::layout`] order: L, R, [C], [LS, RS | S], [L2, R2].
+    /// [`McConfig::layout`] order: L, R, \[C\], \[LS, RS | S\], \[L2, R2\].
     pub fn presentation_channels(&self) -> usize {
         usize::from(self.front)
             + usize::from(self.surround)
@@ -1458,7 +1458,7 @@ fn build_ext_frame(blob: &[u8], skip: usize, bits: usize) -> Result<Vec<u8>, McE
 /// * `header` — the base frame header (MPEG-1 rate, `Stereo` mode).
 /// * `pcm` — `cfg.presentation_channels()` channels of
 ///   [`PCM_SAMPLES_PER_CHANNEL`] samples each, in [`McConfig::layout`]
-///   order (L, R, [C], [LS, RS | S], [L2, R2]), nominal `[-1, +1]`
+///   order (L, R, \[C\], \[LS, RS | S\], \[L2, R2\]), nominal `[-1, +1]`
 ///   range.
 /// * `lfe` — exactly [`LFE_SAMPLES_PER_FRAME`] samples at `Fs / 96`
 ///   when `cfg.lfe`, `None` otherwise.

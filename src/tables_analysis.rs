@@ -1,4 +1,4 @@
-//! Annex C Table C.1 "Coefficients C[i] of the analysis window"
+//! Annex C Table C.1 "Coefficients `C[i]` of the analysis window"
 //! (ISO/IEC 11172-3 (1993), §C.1.3, PDF pages 67-69 of the staged
 //! `docs/audio/mp3/ISO_IEC_11172-3-MP3-1993.pdf`, SHA-256
 //! `ef67bbc34eaab825e804bb87835c0cc0cd9ae6c7f77d3cec64d779726ffe322d`).
@@ -60,7 +60,7 @@
 /// Number of entries in Annex C Table C.1.
 pub const C_LEN: usize = 512;
 
-/// Annex C Table C.1 "Coefficients C[i] of the analysis window"
+/// Annex C Table C.1 "Coefficients `C[i]` of the analysis window"
 /// (PDF pages 67-69). Signed values; the windowing step
 /// `Z_i = C_i * X_i` consumes them directly.
 ///
