@@ -344,12 +344,12 @@ fn to_s16_interleaved(pcm: &[Vec<f64>]) -> Vec<i16> {
     out
 }
 
-fn s16le(bytes: &[u8]) -> Vec<i16> {
+fn s16_native(bytes: &[u8]) -> Vec<i16> {
     bytes
         .as_chunks::<2>()
         .0
         .iter()
-        .map(|&b| i16::from_le_bytes(b))
+        .map(|&b| i16::from_ne_bytes(b))
         .collect()
 }
 
@@ -403,14 +403,45 @@ fn blackbox_decode_ffmpeg(dir: &Path, sr: u32, channels: usize, kbps: u32) -> Op
     })
 }
 
-fn blackbox_decode_mpg123(dir: &Path, sr: u32, channels: usize, kbps: u32) -> Option<Vec<i16>> {
+/// Compare the synthesis output before any implementation-specific
+/// integer quantization. On the AVX backend the direct s16 output can
+/// differ by 3 LSB from the same binary's float output rounded to s16.
+/// Keep the integer-only path for builds without a float decoder.
+fn blackbox_decode_mpg123(
+    dir: &Path,
+    sr: u32,
+    channels: usize,
+    kbps: u32,
+    tag: &str,
+    ours: &[f64],
+) -> Option<Vec<i16>> {
     let path = dir.join(format!("{sr}_{channels}_{kbps}.mp2"));
-    let out = Command::new("mpg123")
-        .args(["-q", "--no-gapless", "-e", "s16", "-s"])
-        .arg(&path)
-        .output()
-        .ok()?;
-    out.status.success().then(|| s16le(&out.stdout))
+    let decode = |format| {
+        Command::new("mpg123")
+            .args(["-q", "--no-gapless", "-e", format, "-s"])
+            .arg(&path)
+            .output()
+            .ok()
+            .filter(|o| o.status.success())
+    };
+    if let Some(out) = decode("f32") {
+        let (values, tail) = out.stdout.as_chunks::<4>();
+        assert!(tail.is_empty(), "{tag}: incomplete f32 sample");
+        let samples: Vec<_> = values
+            .iter()
+            .map(|&b| f64::from(f32::from_ne_bytes(b)))
+            .collect();
+        assert_close(
+            &format!("{tag} vs B (float)"),
+            ours,
+            &samples,
+            2.0,
+            1.0 / 12f64.sqrt(),
+        );
+        return Some(to_s16_interleaved(&[samples]));
+    }
+    let out = decode("s16")?;
+    Some(s16_native(&out.stdout))
 }
 
 /// Layer II accuracy check, in units of one 16-bit LSB (`2^-15` of
@@ -485,11 +516,12 @@ fn run_matrix(tag: &str, rates: &[u32], ladder_kbps: &[u32]) -> Option<(usize, u
                         .iter()
                         .map(|&s| f64::from(s) / 32768.0)
                         .collect();
-                    let theirs: Vec<f64> = blackbox_decode_mpg123(&dir, sr, channels, kbps)
-                        .unwrap_or_else(|| panic!("{tag}: black-box decoder B failed"))
-                        .iter()
-                        .map(|&s| f64::from(s) / 32768.0)
-                        .collect();
+                    let theirs: Vec<f64> =
+                        blackbox_decode_mpg123(&dir, sr, channels, kbps, &tag, &ours)
+                            .unwrap_or_else(|| panic!("{tag}: black-box decoder B failed"))
+                            .iter()
+                            .map(|&s| f64::from(s) / 32768.0)
+                            .collect();
                     assert_close(&format!("{tag} vs B"), &ours16, &theirs, 1.0, 0.5);
                 }
             }
